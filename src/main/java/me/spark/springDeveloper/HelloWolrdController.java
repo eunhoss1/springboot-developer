@@ -1,0 +1,26 @@
+package me.spark.springDeveloper;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloWolrdController {
+    @GetMapping("/hello")
+    public String hello() {
+
+        return "Hello World";
+    }
+
+    @GetMapping("/student")
+    public Student getStudent(@RequestParam("firstName") String firstName, @RequestParam("lastName") String lastName) {
+
+        return new Student(firstName, lastName);
+    }
+
+    @GetMapping("/student/{firstName}/{lastName}")
+    public Student getStudent2(@PathVariable("firstName") String firstName, @PathVariable("lastName") String lastName) {
+        return new Student(firstName, lastName);
+    }
+}
