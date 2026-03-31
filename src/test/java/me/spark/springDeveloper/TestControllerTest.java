@@ -26,7 +26,7 @@ class TestControllerTest {
     @Test
     public void getAllMembers() throws Exception {
         // given
-        Member savedMember = testRepository.save(new Member(1L, "홍길동", "hong@gmail.com"));
+        Member savedMember = testRepository.save(new Member("홍길동", "hong@gmail.com"));
 
         // when
         mockMvc.perform(get("/test").accept(MediaType.APPLICATION_JSON));

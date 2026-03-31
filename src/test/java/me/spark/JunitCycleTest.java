@@ -1,3 +1,5 @@
+package me.spark;
+
 import org.junit.jupiter.api.*;
 
 public class JunitCycleTest {
