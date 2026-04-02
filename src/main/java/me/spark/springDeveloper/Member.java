@@ -20,6 +20,10 @@ public class Member {
     @Column(nullable = false)
     private String email;
 
+    public void changeName(String name, String email) {
+        this.name = name;
+        this.email = email;
+    }
     public Member(String name, String email) {
         this.name = name;
         this.email = email;

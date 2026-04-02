@@ -67,5 +67,26 @@ public class MemberRepositoryTest {
         memberRepository.saveAll(members);
         assertThat(memberRepository.findAll().size()).isEqualTo(2);
     }
+
+    @Sql("/insert-members.sql")
+    @DisplayName("레코드 삭제 테스트")
+    @Test
+    void deleteAll() {
+
+        memberRepository.deleteAll();
+        assertThat(memberRepository.findAll().size()).isZero();
+    }
+
+    @Sql("/inesrt-members.sql")
+    @DisplayName("Update Test")
+    @Test
+    void update() {
+        Member member = memberRepository.findById(2L).get();
+
+
+        member.changeName("scpark", "scaprk@gmail.com");
+
+        assertThat(memberRepository.findById(2L).get().getName()).isEqualTo(member);
+    }
 }
 
